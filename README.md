@@ -31,7 +31,7 @@ La aplicación "Amigo Secreto" es una herramienta sencilla diseñada para facili
 - **Sortear Amigo Secreto**: Realiza un sorteo aleatorio robusto que asegura que nadie se regale a sí mismo y que cada participante tenga un único receptor.
 - **Limpiar Lista**: Permite borrar todos los nombres de la lista y los resultados del sorteo, así como limpiar los datos guardados en el almacenamiento local.
 - **Persistencia de Datos**: La lista de amigos se guarda automáticamente en el almacenamiento local del navegador, permitiendo que los datos persistan entre sesiones.
-- **Mostrar Resultados**: Presenta claramente los resultados del sorteo, indicando quién le regala a quién.
+- **Mostrar Resultados**: Presenta claramente los resultados del sorteo con un estilo visual mejorado para destacar los emparejamientos.
 
 ## Tecnologías Utilizadas
 
