@@ -31,7 +31,7 @@ La aplicación "Amigo Secreto" es una herramienta sencilla diseñada para facili
 - **Estilos de Footer**: Se añadió un pie de página con información de autor y un enlace a GitHub.
 - **Responsividad General**: La interfaz se adapta a diferentes tamaños de pantalla, incluyendo el encabezado, secciones de entrada y botones.
 - **Comentarios en el Código**: El código fuente incluye comentarios para mejorar la legibilidad y comprensión de las funciones.
-- **Sortear Amigo Secreto**: Realiza un sorteo aleatorio robusto que asegura que nadie se regale a sí mismo y que cada participante tenga un único receptor.
+- **Sortear Amigo Secreto**: Realiza un sorteo aleatorio robusto que asegura que nadie se regale a sí mismo y que cada participante tenga un único receptor, evitando la reciprocidad directa (A no da a B si B da a A).
 - **Limpiar Lista**: Permite borrar todos los nombres de la lista y los resultados del sorteo, así como limpiar los datos guardados en el almacenamiento local.
 - **Persistencia de Datos**: La lista de amigos se guarda automáticamente en el almacenamiento local del navegador, permitiendo que los datos persistan entre sesiones.
 - **Mostrar Resultados**: Presenta claramente los resultados del sorteo con un estilo visual mejorado para destacar los emparejamientos.
