@@ -55,8 +55,17 @@ function mostrarAmigos() {
     lista.innerHTML = ''; // Limpia la lista para evitar que se dupliquen los elementos al actualizar.
     for (let i = 0; i < amigos.length; i++) {
         let li = document.createElement('li');
-        li.textContent = amigos[i];
-        li.onclick = function() { removerAmigo(amigos[i]); }; // Añade evento para remover al hacer clic
+        let spanNombre = document.createElement('span');
+        spanNombre.textContent = amigos[i];
+        spanNombre.classList.add('nombre-amigo'); // Añade la clase para estilizar el nombre
+
+        let botonRemover = document.createElement('button');
+        botonRemover.textContent = 'X';
+        botonRemover.classList.add('boton-remover'); // Añade una clase para estilizar el botón
+        botonRemover.onclick = function() { removerAmigo(amigos[i]); };
+
+        li.appendChild(spanNombre);
+        li.appendChild(botonRemover);
         lista.appendChild(li);
     }
 }
