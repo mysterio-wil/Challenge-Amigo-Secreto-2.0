@@ -3,6 +3,23 @@
 let amigos = [];
 
 /**
+ * Guarda la lista actual de amigos en el almacenamiento local del navegador.
+ */
+function guardarAmigos() {
+    localStorage.setItem('amigosSecretos', JSON.stringify(amigos));
+}
+
+/**
+ * Carga la lista de amigos desde el almacenamiento local del navegador.
+ */
+function cargarAmigos() {
+    const amigosGuardados = localStorage.getItem('amigosSecretos');
+    if (amigosGuardados) {
+        amigos = JSON.parse(amigosGuardados);
+    }
+}
+
+/**
  * Agrega un amigo a la lista y actualiza la visualización.
  * Realiza validación para asegurar que el nombre no esté vacío.
  */
@@ -18,6 +35,7 @@ function agregarAmigo() {
 
     amigos.push(amigoNombre);
     amigoInput.value = ''; // Limpia el campo de entrada después de añadir el nombre.
+    guardarAmigos(); // Guarda la lista actualizada de amigos.
     mostrarAmigos(); // Actualiza la lista visible de amigos.
 }
 
@@ -94,3 +112,7 @@ function sortearAmigo() {
         resultadoDiv.appendChild(p);
     }
 }
+
+// Carga los amigos al iniciar la aplicación y los muestra.
+cargarAmigos();
+mostrarAmigos();
