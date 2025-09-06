@@ -36,21 +36,61 @@ function mostrarAmigos() {
 }
 
 /**
- * Selecciona aleatoriamente un amigo de la lista y muestra el resultado.
- * Realiza validación para asegurar que haya amigos en la lista antes de sortear.
+ * Baraja un array utilizando el algoritmo de Fisher-Yates.
+ * @param {Array} array - El array a barajar.
+ * @returns {Array} El array barajado.
+ */
+function shuffle(array) {
+    let currentIndex = array.length,
+        randomIndex;
+
+    // Mientras queden elementos a barajar.
+    while (currentIndex !== 0) {
+        // Seleccionar un elemento restante.
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+
+        // E intercambiarlo con el elemento actual.
+        [array[currentIndex], array[randomIndex]] = [
+            array[randomIndex],
+            array[currentIndex],
+        ];
+    }
+
+    return array;
+}
+
+/**
+ * Realiza el sorteo de amigo secreto, asegurando que nadie se regale a sí mismo
+ * y que cada persona tenga un único receptor.
  */
 function sortearAmigo() {
     let resultadoDiv = document.getElementById('resultado');
 
-    // Se valida que haya al menos un amigo en la lista para poder sortear.
-    if (amigos.length === 0) {
-        alert('Por favor, agregue al menos un amigo para sortear.');
-        resultadoDiv.innerHTML = ''; // Limpia el resultado si no hay amigos.
+    // Se valida que haya al menos dos amigos para poder sortear sin que se regalen a sí mismos.
+    if (amigos.length < 2) {
+        alert('Por favor, agregue al menos dos amigos para sortear.');
+        resultadoDiv.innerHTML = ''; // Limpia el resultado si no hay suficientes amigos.
         return;
     }
 
-    let indiceAleatorio = Math.floor(Math.random() * amigos.length);
-    let amigoSorteado = amigos[indiceAleatorio];
+    let amigosBarajados = shuffle([...amigos]); // Crea una copia y la baraja.
+    resultadoDiv.innerHTML = ''; // Limpia resultados anteriores.
 
-    resultadoDiv.innerHTML = `Amigo sorteado: <strong>${amigoSorteado}</strong>`;
+    for (let i = 0; i < amigos.length; i++) {
+        let dador = amigos[i];
+        let receptor = amigosBarajados[(i + 1) % amigos.length];
+
+        // Asegura que nadie se regale a sí mismo.
+        if (dador === receptor) {
+            // Si se regala a sí mismo, re-barajar y reintentar (simple para este caso, en escenarios complejos se necesitaría un algoritmo más robusto).
+            // Para evitar bucles infinitos en casos muy específicos (ej. 2 personas), se podría manejar de otra forma.
+            sortearAmigo(); // Llama a la función de nuevo para reintentar el sorteo.
+            return; // Sale de la ejecución actual.
+        }
+
+        let p = document.createElement('p');
+        p.textContent = `${dador} --> ${receptor}`;
+        resultadoDiv.appendChild(p);
+    }
 }
