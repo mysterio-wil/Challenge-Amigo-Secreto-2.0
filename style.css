@@ -94,18 +94,6 @@ body {
     gap: 10px; /* Added for spacing between buttons */
 }
 
-/* Estilos de entrada de texto */
-.input-title {
-    flex: 1;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 2px solid #333;
-    border-right: none;
-    border-radius: 25px 0 0 25px;
-    font-family: "Merriweather", serif;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
 /* Estilos de botón */
 button {
     padding: 15px 30px;
@@ -143,6 +131,42 @@ ul {
     font-family: "Inter", sans-serif;
     font-size: 18px;
     margin: 20px 0;
+}
+
+ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+.nombre-amigo {
+    margin-right: 10px; /* Espacio entre el nombre y el botón de remover */
+}
+
+.boton-remover {
+    background-color: #ff4d4d; /* Red color for remove button */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Make it circular */
+    width: 25px;
+    height: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important; /* Force padding to 0 */
+    box-shadow: none;
+}
+
+.boton-remover:hover {
+    background-color: #cc0000;
 }
 
 .result-list {
