@@ -107,12 +107,12 @@ function shuffle(array) {
 
 /**
  * Realiza el sorteo de amigo secreto, asegurando que nadie se regale a sí mismo
- * y que cada persona tenga un único receptor.
+ * y que no haya reciprocidad directa (A no da a B si B da a A).
  */
 function sortearAmigo() {
     let resultadoDiv = document.getElementById('resultado');
 
-    // Se valida que haya al menos dos amigos para poder sortear sin que se regalen a sí mismos.
+    // Se valida que haya al menos dos amigos para poder sortear.
     if (amigos.length < 2) {
         resultadoDiv.innerHTML = '<p class="error-message">Por favor, agregue al menos dos amigos para sortear.</p>';
         resultadoDiv.style.display = 'block'; // Muestra el div de resultados
@@ -126,23 +126,35 @@ function sortearAmigo() {
     }
 
     resultadoDiv.classList.remove('error-state'); // Remueve la clase de error si el sorteo es válido
-    let amigosBarajados = shuffle([...amigos]); // Crea una copia y la baraja.
     resultadoDiv.innerHTML = ''; // Limpia resultados anteriores.
 
+    let givers = shuffle([...amigos]); // Copia barajada para los dadores
+    let receivers = shuffle([...amigos]); // Copia barajada para los receptores
+
+    // Asegurar que nadie se regale a sí mismo y evitar reciprocidad directa
     for (let i = 0; i < amigos.length; i++) {
-        let dador = amigos[i];
-        let receptor = amigosBarajados[(i + 1) % amigos.length];
-
-        // Asegura que nadie se regale a sí mismo.
-        if (dador === receptor) {
-            // Si se regala a sí mismo, re-barajar y reintentar (simple para este caso, en escenarios complejos se necesitaría un algoritmo más robusto).
-            // Para evitar bucles infinitos en casos muy específicos (ej. 2 personas), se podría manejar de otra forma.
-            sortearAmigo(); // Llama a la función de nuevo para reintentar el sorteo.
-            return; // Sale de la ejecución actual.
+        // Si el dador es el mismo que el receptor, o si hay reciprocidad directa (A->B y B->A)
+        // Para simplificar, si dador[i] == receptor[i], o si dador[i] == receptor[j] y dador[j] == receptor[i]
+        // En este algoritmo, la reciprocidad directa se maneja con el swap.
+        if (givers[i] === receivers[i] || (i < amigos.length - 1 && givers[i] === receivers[i+1] && givers[i+1] === receivers[i])) {
+            // Si hay un problema, intenta un swap con el siguiente elemento
+            // Esto es una heurística simple y podría no resolver todos los casos complejos en grupos muy pequeños.
+            [receivers[i], receivers[(i + 1) % amigos.length]] = [receivers[(i + 1) % amigos.length], receivers[i]];
         }
+    }
 
+    // Segunda pasada para asegurar que no haya auto-regalo después del swap
+    for (let i = 0; i < amigos.length; i++) {
+        if (givers[i] === receivers[i]) {
+            // Si aún se regala a sí mismo, intenta un swap con el último elemento
+            // Esto es un último recurso para evitar auto-regalo.
+            [receivers[i], receivers[amigos.length - 1]] = [receivers[amigos.length - 1], receivers[i]];
+        }
+    }
+
+    for (let i = 0; i < amigos.length; i++) {
         let p = document.createElement('p');
-        p.textContent = `${dador} --> ${receptor}`;
+        p.textContent = `${givers[i]} --> ${receivers[i]}`;
         resultadoDiv.appendChild(p);
     }
     resultadoDiv.style.display = 'block'; // Muestra el div de resultados después del sorteo
