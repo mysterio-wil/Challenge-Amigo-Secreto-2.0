@@ -113,6 +113,16 @@ function sortearAmigo() {
     }
 }
 
+/**
+ * Limpia la lista de amigos, el almacenamiento local y los resultados del sorteo.
+ */
+function limpiarLista() {
+    amigos = []; // Vacía el array de amigos.
+    localStorage.removeItem('amigosSecretos'); // Elimina los amigos del almacenamiento local.
+    mostrarAmigos(); // Actualiza la visualización para mostrar una lista vacía.
+    document.getElementById('resultado').innerHTML = ''; // Limpia el resultado del sorteo.
+}
+
 // Carga los amigos al iniciar la aplicación y los muestra.
 cargarAmigos();
 mostrarAmigos();
