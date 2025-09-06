@@ -114,12 +114,18 @@ function sortearAmigo() {
 
     // Se valida que haya al menos dos amigos para poder sortear sin que se regalen a sí mismos.
     if (amigos.length < 2) {
-        alert('Por favor, agregue al menos dos amigos para sortear.');
-        resultadoDiv.innerHTML = ''; // Limpia el resultado si no hay suficientes amigos.
-        resultadoDiv.style.display = 'none'; // Oculta el div de resultados
+        resultadoDiv.innerHTML = '<p class="error-message">Por favor, agregue al menos dos amigos para sortear.</p>';
+        resultadoDiv.style.display = 'block'; // Muestra el div de resultados
+        resultadoDiv.classList.add('error-state'); // Añade clase para estilizar el error
+        setTimeout(() => {
+            resultadoDiv.style.display = 'none';
+            resultadoDiv.classList.remove('error-state');
+            resultadoDiv.innerHTML = '';
+        }, 3000); // Oculta el mensaje de error después de 3 segundos
         return;
     }
 
+    resultadoDiv.classList.remove('error-state'); // Remueve la clase de error si el sorteo es válido
     let amigosBarajados = shuffle([...amigos]); // Crea una copia y la baraja.
     resultadoDiv.innerHTML = ''; // Limpia resultados anteriores.
 
@@ -151,6 +157,7 @@ function limpiarLista() {
     mostrarAmigos(); // Actualiza la visualización para mostrar una lista vacía.
     document.getElementById('resultado').innerHTML = ''; // Limpia el resultado del sorteo.
     document.getElementById('resultado').style.display = 'none'; // Oculta el div de resultados
+    document.getElementById('resultado').classList.remove('error-state'); // Remueve la clase de error
 }
 
 // Carga los amigos al iniciar la aplicación y los muestra.

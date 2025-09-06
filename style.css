@@ -183,6 +183,16 @@ ul li:last-child {
     display: none; /* Hidden by default */
 }
 
+.result-list.error-state {
+    color: #dc3545; /* Red color for error messages */
+    background-color: #ffe9e9; /* Light red background */
+}
+
+.result-list .error-message {
+    font-size: 16px; /* Smaller font size for error messages */
+    font-weight: normal; /* Normal font weight */
+}
+
 .result-list p {
     margin: 5px 0; /* Spacing for each result line */
 }
