@@ -27,7 +27,7 @@ La aplicación "Amigo Secreto" es una herramienta sencilla diseñada para facili
 - **Añadir Participantes**: Permite a los usuarios ingresar y añadir nombres a una lista de participantes.
 - **Visualizar Lista de Amigos**: Muestra los nombres de los participantes añadidos en una lista visible en la interfaz.
 - **Comentarios en el Código**: El código fuente incluye comentarios para mejorar la legibilidad y comprensión de las funciones.
-- **Sortear Amigo Secreto**: Realiza un sorteo aleatorio para emparejar a los participantes, asegurando que nadie se regale a sí mismo.
+- **Sortear Amigo Secreto**: Realiza un sorteo aleatorio robusto que asegura que nadie se regale a sí mismo y que cada participante tenga un único receptor.
 - **Mostrar Resultados**: Presenta claramente los resultados del sorteo, indicando quién le regala a quién.
 
 ## Tecnologías Utilizadas
