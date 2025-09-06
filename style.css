@@ -88,10 +88,11 @@ body {
 }
 
 .button-container {
-    width: 300px;
+    /* width: 300px; */ /* Removed fixed width */
     justify-content: center;
     display: flex; /* Added to align buttons */
     gap: 10px; /* Added for spacing between buttons */
+    margin-top: 0px; /* Changed margin to 0px */
 }
 
 /* Estilos de botón */
