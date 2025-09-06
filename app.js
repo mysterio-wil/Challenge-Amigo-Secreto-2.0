@@ -2,15 +2,35 @@
 
 let amigos = [];
 
+/**
+ * Agrega un amigo a la lista y actualiza la visualización.
+ * Realiza validación para asegurar que el nombre no esté vacío.
+ */
 function agregarAmigo() {
     let amigoInput = document.getElementById('amigo');
     let amigoNombre = amigoInput.value;
 
+    // Se valida que el campo de entrada no esté vacío para evitar añadir nombres en blanco.
     if (amigoNombre.trim() === '') {
         alert('Por favor, inserte un nombre.');
         return;
     }
 
     amigos.push(amigoNombre);
-    amigoInput.value = '';
+    amigoInput.value = ''; // Limpia el campo de entrada después de añadir el nombre.
+    mostrarAmigos(); // Actualiza la lista visible de amigos.
+}
+
+/**
+ * Muestra la lista actual de amigos en el HTML.
+ * Limpia la lista existente antes de renderizar para evitar duplicados.
+ */
+function mostrarAmigos() {
+    let lista = document.getElementById('listaAmigos');
+    lista.innerHTML = ''; // Limpia la lista para evitar que se dupliquen los elementos al actualizar.
+    for (let i = 0; i < amigos.length; i++) {
+        let li = document.createElement('li');
+        li.textContent = amigos[i];
+        lista.appendChild(li);
+    }
 }
