@@ -34,3 +34,23 @@ function mostrarAmigos() {
         lista.appendChild(li);
     }
 }
+
+/**
+ * Selecciona aleatoriamente un amigo de la lista y muestra el resultado.
+ * Realiza validación para asegurar que haya amigos en la lista antes de sortear.
+ */
+function sortearAmigo() {
+    let resultadoDiv = document.getElementById('resultado');
+
+    // Se valida que haya al menos un amigo en la lista para poder sortear.
+    if (amigos.length === 0) {
+        alert('Por favor, agregue al menos un amigo para sortear.');
+        resultadoDiv.innerHTML = ''; // Limpia el resultado si no hay amigos.
+        return;
+    }
+
+    let indiceAleatorio = Math.floor(Math.random() * amigos.length);
+    let amigoSorteado = amigos[indiceAleatorio];
+
+    resultadoDiv.innerHTML = `Amigo sorteado: <strong>${amigoSorteado}</strong>`;
+}
