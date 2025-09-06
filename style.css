@@ -246,7 +246,7 @@ ul li:last-child {
     }
 
     .main-title {
-        orderf  1; /* Ensure title is first */
+        order: 1; /* Ensure title is first */
         font-size: 36px; /* Smaller font size for title */
     }
 
