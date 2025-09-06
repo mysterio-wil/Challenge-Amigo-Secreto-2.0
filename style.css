@@ -90,6 +90,8 @@ body {
 .button-container {
     width: 300px;
     justify-content: center;
+    display: flex; /* Added to align buttons */
+    gap: 10px; /* Added for spacing between buttons */
 }
 
 /* Estilos de entrada de texto */
@@ -125,6 +127,15 @@ button {
     background-color: #a1a1a1;
 }
 
+.button-clear {
+    background-color: #dc3545; /* Red color for clear button */
+    color: var(--color-white);
+}
+
+.button-clear:hover {
+    background-color: #c82333;
+}
+
 /* Listas */
 ul {
     list-style-type: none;
@@ -140,6 +151,14 @@ ul {
     font-size: 22px;
     font-weight: bold;
     text-align: center;
+    background-color: #e9ffe9; /* Light green background */
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.result-list p {
+    margin: 5px 0; /* Spacing for each result line */
 }
 
 /* Botón de sortear título */
