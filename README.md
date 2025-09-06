@@ -25,8 +25,11 @@ La aplicación "Amigo Secreto" es una herramienta sencilla diseñada para facili
 ## Funcionalidades
 
 - **Añadir Participantes**: Permite a los usuarios ingresar y añadir nombres a una lista de participantes, con validación para evitar duplicados.
-- **Remover Amigo**: Permite eliminar amigos individualmente de la lista haciendo clic sobre su nombre.
+- **Remover Amigo**: Permite eliminar amigos individualmente de la lista haciendo clic sobre el botón "X" al lado de su nombre.
 - **Visualizar Lista de Amigos**: Muestra los nombres de los participantes añadidos en una lista visible en la interfaz.
+- **Mensajes de Error Mejorados**: Las advertencias (ej. pocos amigos para sortear) ahora aparecen directamente en la interfaz, con un estilo visual distinto y desaparecen automáticamente.
+- **Estilos de Footer**: Se añadió un pie de página con información de autor y un enlace a GitHub.
+- **Responsividad General**: La interfaz se adapta a diferentes tamaños de pantalla, incluyendo el encabezado, secciones de entrada y botones.
 - **Comentarios en el Código**: El código fuente incluye comentarios para mejorar la legibilidad y comprensión de las funciones.
 - **Sortear Amigo Secreto**: Realiza un sorteo aleatorio robusto que asegura que nadie se regale a sí mismo y que cada participante tenga un único receptor.
 - **Limpiar Lista**: Permite borrar todos los nombres de la lista y los resultados del sorteo, así como limpiar los datos guardados en el almacenamiento local.
