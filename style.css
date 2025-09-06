@@ -16,18 +16,21 @@
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh; /* Usa min-height para permitir que el contenido se extienda más allá de la altura del viewport */
     background-color: var(--color-primary);
     display: flex;
-    justify-content: center;
+    flex-direction: column; /* Asegura que el body sea un contenedor flex para sus hijos */
+    justify-content: space-between; /* Empuja el encabezado y el contenido principal a los extremos, el pie de página a la parte inferior */
     align-items: center;
+    padding-bottom: 0; /* Elimina el relleno fijo aquí, se manejará por main-content */
 }
 
 .main-content {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    flex-grow: 1; /* Permite que el contenido principal crezca y empuje el pie de página hacia abajo */
     width: 100%;
+    /* Sin altura fija aquí, deja que el contenido dicte */
 }
 
 /* Banner */
@@ -50,6 +53,8 @@ body {
     align-items: center;
     padding: 20px;
     width: 100%;
+    margin-bottom: 50px; /* Añadir margen para empujar el contenido por encima del pie de página fijo en escritorio */
+
 }
 
 /* Títulos */
@@ -214,4 +219,135 @@ ul li:last-child {
 
 .button-draw:hover {
     background-color: var(--color-button-hover);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start; /* Align to top on smaller screens */
+    }
+
+    .main-content {
+        height: auto; /* Allow content to dictate height */
+        min-height: 100vh; /* Ensure it takes full viewport height */
+    }
+
+    .header-banner {
+        flex: none; /* Remove flex sizing */
+        padding: 20px 0; /* Adjust padding */
+        flex-direction: column; /* Stack elements vertically */
+        align-items: center; /* Center align items */
+    }
+
+    .header-banner img {
+        order: 2; /* Place image second */
+        max-width: 80%; /* Make image responsive, adjust percentage as needed */
+        height: auto; /* Maintain aspect ratio */
+    }
+
+    .main-title {
+        orderf  1; /* Ensure title is first */
+        font-size: 36px; /* Smaller font size for title */
+    }
+
+    .input-section {
+        flex: none; /* Remove flex sizing */
+        border-radius: 32px 32px 0 0; /* Adjust border radius */
+        padding: 15px; /* Adjust padding */
+
+    }
+
+    .section-title {
+        font-size: 28px; /* Smaller font size for section title */
+    }
+
+    .input-wrapper {
+        flex-direction: column; /* Stack input and button vertically */
+        max-width: 90%; /* Adjust max width */
+    }
+
+    .input-name {
+        border-radius: 25px; /* Full border radius for stacked input */
+        margin-bottom: 10px; /* Space between input and button */
+    }
+
+    .button-add {
+        border-radius: 25px; /* Full border radius for stacked button */
+        width: 100%; /* Full width button */
+    }
+
+    .button-container {
+        flex-direction: column; /* Stack buttons vertically */
+        width: 90%; /* Adjust width */
+        margin-top: 15px; /* Adjust margin */
+    }
+
+    button {
+        padding: 12px 20px; /* Smaller padding for buttons */
+        font-size: 14px; /* Smaller font size for buttons */
+        width: 100%; /* Full width for stacked buttons */
+    }
+
+    .button-draw img {
+        margin-right: 20px; /* Adjust image margin */
+    }
+
+    ul {
+        font-size: 16px; /* Smaller font size for list items */
+    }
+
+    .result-list {
+        font-size: 18px; /* Smaller font size for result list */
+    }
+
+    footer {
+        position: static; /* Haz que fluya con el documento */
+        padding: 15px 10px; /* Ajusta el relleno para pantallas más pequeñas */
+        font-size: 12px; /* Tamaño de fuente más pequeño para el texto del pie de página */
+        box-shadow: none; /* Elimina la sombra si es demasiado prominente en dispositivos móviles */
+    }
+
+    footer a {
+        margin-left: 3px; /* Ajusta el espaciado para el enlace */
+    }
+
+    footer .fab.fa-github {
+        font-size: 16px; /* Ajusta el tamaño del icono para móvil */
+    }
+
+}
+
+/* Estilos del pie de página */
+footer {
+    position: fixed; /* Fija el pie de página en la parte inferior de la ventana */
+    bottom: 0; /* Lo alinea al borde inferior */
+    width: 100%; /* Ocupa todo el ancho */
+    background-color: var(--color-primary); /* Usa el color primario de fondo */
+    color: var(--color-white); /* Color de texto blanco */
+    text-align: center; /* Centra el texto horizontalmente */
+    padding: 10px 0; /* Añade relleno vertical */
+    font-family: "Inter", sans-serif; /* Fuente */
+    font-size: 14px; /* Tamaño de fuente */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2); /* Sombra sutil en la parte superior */
+    z-index: 1000; /* Asegura que esté encima de otros contenidos */
+}
+
+footer a {
+    color: var(--color-white); /* Color del enlace blanco */
+    text-decoration: none; /* Quita el subrayado del enlace */
+    margin-left: 5px; /* Espacio entre el texto y el icono */
+}
+
+footer a:hover {
+    text-decoration: underline; /* Subrayado al pasar el ratón */
+}
+
+footer .fab.fa-github {
+    font-size: 18px; /* Ajusta el tamaño del icono */
+    vertical-align: middle; /* Alinea el icono verticalmente con el texto */
+    margin-left: 5px; /* Añade un pequeño espacio entre el texto y el icono */
+    display: inline-block; /* Asegura que se trate como un bloque para el tamaño */
+    width: auto; /* Permite que el ancho sea determinado por el contenido */
+    height: auto; /* Permite que la altura sea determinada por el contenido */
+    padding: 0; /* Asegura que no haya relleno extra de las reglas generales del botón */
 }
