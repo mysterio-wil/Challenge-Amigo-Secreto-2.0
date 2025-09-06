@@ -116,6 +116,7 @@ function sortearAmigo() {
     if (amigos.length < 2) {
         alert('Por favor, agregue al menos dos amigos para sortear.');
         resultadoDiv.innerHTML = ''; // Limpia el resultado si no hay suficientes amigos.
+        resultadoDiv.style.display = 'none'; // Oculta el div de resultados
         return;
     }
 
@@ -138,6 +139,7 @@ function sortearAmigo() {
         p.textContent = `${dador} --> ${receptor}`;
         resultadoDiv.appendChild(p);
     }
+    resultadoDiv.style.display = 'block'; // Muestra el div de resultados después del sorteo
 }
 
 /**
@@ -148,6 +150,7 @@ function limpiarLista() {
     localStorage.removeItem('amigosSecretos'); // Elimina los amigos del almacenamiento local.
     mostrarAmigos(); // Actualiza la visualización para mostrar una lista vacía.
     document.getElementById('resultado').innerHTML = ''; // Limpia el resultado del sorteo.
+    document.getElementById('resultado').style.display = 'none'; // Oculta el div de resultados
 }
 
 // Carga los amigos al iniciar la aplicación y los muestra.
