@@ -33,6 +33,13 @@ function agregarAmigo() {
         return;
     }
 
+    // Evitar duplicados en la lista de amigos
+    if (amigos.includes(amigoNombre)) {
+        alert('Este amigo ya ha sido añadido.');
+        amigoInput.value = '';
+        return;
+    }
+
     amigos.push(amigoNombre);
     amigoInput.value = ''; // Limpia el campo de entrada después de añadir el nombre.
     guardarAmigos(); // Guarda la lista actualizada de amigos.
@@ -49,8 +56,19 @@ function mostrarAmigos() {
     for (let i = 0; i < amigos.length; i++) {
         let li = document.createElement('li');
         li.textContent = amigos[i];
+        li.onclick = function() { removerAmigo(amigos[i]); }; // Añade evento para remover al hacer clic
         lista.appendChild(li);
     }
+}
+
+/**
+ * Remueve un amigo de la lista.
+ * @param {string} nombre - El nombre del amigo a remover.
+ */
+function removerAmigo(nombre) {
+    amigos = amigos.filter(amigo => amigo !== nombre);
+    guardarAmigos(); // Guarda la lista actualizada.
+    mostrarAmigos(); // Actualiza la visualización.
 }
 
 /**
